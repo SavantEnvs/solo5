@@ -1,0 +1,3 @@
+# Build context for mayhem/Dockerfile: the full repo incl. .git; drop only local build output.
+mayhem/out/
+mayhem/ctrf-report.json
