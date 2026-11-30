@@ -1,0 +1,9 @@
+project: savantenvs/solo5
+target: tap-frame
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/tap-frame/testsuite
+cmds:
+  - cmd: /mayhem/mayhem/out/fuzz_tap_frame
+    libfuzzer: true
+    timeout: 5

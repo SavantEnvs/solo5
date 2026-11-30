@@ -1,0 +1,12 @@
+project: savantenvs/solo5
+target: elftool-query-abi
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/elftool-query-abi/testsuite
+cmds:
+  - cmd: /mayhem/mayhem/out/afl/solo5-elftool query-abi @@
+    afl: true
+    timeout: 5
+    # Mayhem's default max_length is 8192 bytes: larger testcases (every seed guest ELF here,
+    # 13-32 KiB, incl. the crash-mft-attached2.spt crasher) are dropped and never run.
+    max_length: 65536
