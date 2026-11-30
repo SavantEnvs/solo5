@@ -1,0 +1,12 @@
+project: savantenvs/solo5
+target: elftool-gen-manifest
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/elftool-gen-manifest/testsuite
+cmds:
+  - cmd: /mayhem/mayhem/out/afl/solo5-elftool gen-manifest @@ /dev/null
+    afl: true
+    timeout: 5
+    # Mayhem's default max_length is 8192 bytes; raised like the other solo5-elftool targets so
+    # manifests with many entries (up to MFT_MAX_ENTRIES devices) are not truncated away.
+    max_length: 65536

@@ -1,0 +1,9 @@
+project: savantenvs/solo5
+target: muen-net
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/muen-net/testsuite
+cmds:
+  - cmd: /mayhem/mayhem/out/fuzz_muen_net
+    libfuzzer: true
+    timeout: 5
